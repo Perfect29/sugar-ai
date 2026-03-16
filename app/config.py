@@ -14,7 +14,10 @@ class Settings(BaseSettings):
     DEV_MODEL_NAME: str | None = None
     PROD_MODEL_NAME: str | None = None
     DEFAULT_MODEL: str | None = None
-    
+
+    # Provider selection: "huggingface" (default), "ollama", or "openai"
+    AI_PROVIDER: str = "huggingface"
+
     API_KEYS: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
     MODEL_CHANGE_PASSWORD: str = ""
     DOC_PATHS: List[str] = Field(default_factory=list)
